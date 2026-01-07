@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>YanSou | Social Profile</title>
+
+<!-- أيقونات -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #444, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+/* الكرت */
+.card {
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  padding: 30px;
+  width: 320px;
+  border-radius: 22px;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+  box-shadow: 0 0 30px rgba(0,0,0,0.7);
+}
+
+/* الصورة مع إطار Minecraft */
+.avatar {
+  width: 130px;
+  border-radius: 4px; /* حواف مربعة */
+  border: 6px solid #6b4f2a; /* لون يشبه خشب Minecraft */
+  box-shadow:
+    0 0 0 3px #a07f50,        /* طبقة خارجية */
+    inset 0 0 0 3px #d9b48c;   /* طبقة داخلية */
+  margin-bottom: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* النص */
+h1 { margin: 10px 0 5px; font-size: 26px; }
+p { margin: 0 0 20px; opacity: 0.8; }
+
+/* الأزرار */
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 13px;
+  border-radius: 14px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.25s;
+}
+.links a:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(255,255,255,0.25);
+}
+.tiktok { background: #000; }
+.youtube { background: #ff0000; }
+.instagram { background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af); }
+
+/* أنيميشن */
+@keyframes fadeIn { from { opacity:0; transform:scale(0.9);} to {opacity:1; transform:scale(1);} }
+@keyframes float { 0%,100% {transform:translateY(0);} 50% {transform:translateY(-10px);} }
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <!-- الصورة مدمجة Base64 -->
+  <img src="profile.png" class="avatar">
+
+  <h1>YanSou</h1>
+  <p>Content Creator | Minecraft 🎮</p>
+
+  <div class="links">
+    <a href="https://www.tiktok.com/@zodoxyt" class="tiktok">
+      <i class="fab fa-tiktok"></i> TikTok
+    </a>
+    <a href="https://www.youtube.com/@ZodoxYT-MC" class="youtube">
+      <i class="fab fa-youtube"></i> YouTube
+    </a>
+    <a href="https://www.instagram.com/yani.srzk_/" class="instagram">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+  </div>
+</div>
+
+<!-- صوت النقر -->
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+const sound = document.getElementById("clickSound");
+document.querySelectorAll(".links a").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (sound) {
+      sound.currentTime = 0;
+      sound.volume = 0.3; // خفض الصوت
+      sound.play();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
